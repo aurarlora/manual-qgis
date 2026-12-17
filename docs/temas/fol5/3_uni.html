@@ -3,63 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Título del tema</title>
-
+  <title>Datos raster (imágenes) · Unidad 5</title>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Georgia&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="../tema.css">
-
 </head>
 <body>
-
   <section class="pagina">
     <div class="encabezado">
       <div class="etiqueta">Unidad 5</div>
       <h1>Datos raster (imágenes)</h1>
       <div class="sublinea"></div>
     </div>
-
     <div class="contenido">
 
+  <p>Un raster es una imagen de píxeles. Cada píxel guarda un valor: elevación, uso de suelo, color de una foto o de una carta escaneada. Datos: carpeta <strong>3img</strong>.</p>
 
-  <p>Los datos raster son imágenes formadas por píxeles organizados en filas y columnas. Cada píxel tiene un valor que representa una característica del terreno o de la superficie.</p>
-
-  <p>Este tipo de datos se utiliza para representar información continua, como:</p>
-
-  <ul>
-    <li>Modelos de elevación</li>
-    <li>Imágenes satelitales</li>
-    <li>Uso de suelo</li>
-  </ul>
-
-  <div class="nota">
-    Los raster representan superficies continuas mediante píxeles.
-  </div>
-
-  <h2>Práctica del curso</h2>
-
-  <p>En esta sección realizarás dos ejercicios:</p>
-
+  <h2>1. Recortar el uso de suelo con el área de estudio</h2>
   <ol>
-    <li>Recortar la imagen de uso de suelo utilizando el límite del acuífero.</li>
-    <li>Georreferenciar una carta topográfica de INEGI ubicada en la carpeta <strong>3img</strong>.</li>
+    <li><em>Ráster ▸ Extracción ▸ Cortar ráster por capa de máscara</em>.</li>
+    <li><em>Capa de entrada</em>: <strong>suelos.tiff</strong>. <em>Capa de máscara</em>: <strong>aol</strong>.</li>
+    <li>Marca <em>Mantener resolución de entrada</em>.</li>
+    <li>En <em>Recortado (máscara)</em> da clic en <strong>…</strong> ▸ <em>Guardar a archivo</em> y guarda en <strong>3img</strong>.</li>
+    <li><em>Ejecutar</em>.</li>
   </ol>
+  <div class="nota">La máscara debe ser una capa de polígonos. Si el resultado sale vacío, revisa que las dos capas se encimen en el mapa.</div>
 
-  <div class="ejemplo">
-    Un raster puede ajustarse a una zona específica mediante recorte o alinearse correctamente mediante georreferenciación.
+  <h2>2. Georreferenciar la carta topográfica F14D81 de INEGI</h2>
+  <ol>
+    <li><em>Capa ▸ Georreferenciador</em>.</li>
+    <li><em>Archivo ▸ Abrir ráster</em> y elige la imagen de la carta <strong>F14D81</strong> en <strong>3img</strong>.</li>
+    <li>Clic en <em>Añadir punto</em>. Da clic en un cruce de la cuadrícula UTM de la carta y escribe sus coordenadas X y Y. Haz lo mismo con al menos 4 cruces repartidos en las esquinas.</li>
+    <li><em>Configuración ▸ Configuración de la transformación</em>: tipo <strong>Polinomial 1</strong>, remuestreo <strong>Vecino más próximo</strong>, SRC de la carta, y el archivo de salida en <strong>3img</strong>.</li>
+    <li>Clic en <em>Iniciar georreferenciado</em> (triángulo verde). La carta se agrega al mapa.</li>
+  </ol>
+  <div class="nota">Usa cruces de cuadrícula, no puntos del dibujo. Si un punto tiene residual muy alto en la tabla de abajo, bórralo y vuelve a marcarlo.</div>
+
+  <div class="atoras">
+    <h2>Si te atoras</h2>
+    <ul>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/processing_algs/gdal/rasterextraction.html#clip-raster-by-mask-layer" target="_blank">Cortar ráster por capa de máscara</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/managing_data_source/georeferencer.html#georeferencing-raster-layer" target="_blank">Georreferenciador</a></li>
+    </ul>
   </div>
 
-  <h2>Herramientas</h2>
-
-  <ul>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/processing_algs/gdal/rasterextraction.html#raster-extraction" target="_blank">Cortar raster con una capa</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/managing_data_source/georeferencer.html#georeferencing-raster-layer" target="_blank">Georreferenciar imagen</a></li>
-  </ul>
-
-</div>
-
+    </div>
   </section>
-
 </body>
-
 </html>

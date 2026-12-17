@@ -3,99 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Título del tema</title>
-
+  <title>Datos vectoriales (puntos, líneas y polígonos) · Unidad 5</title>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Georgia&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="../tema.css">
-
 </head>
 <body>
-
   <section class="pagina">
     <div class="encabezado">
       <div class="etiqueta">Unidad 5</div>
-      <h1>Introducción a los datos geoespaciales</h1>
+      <h1>Datos vectoriales (puntos, líneas y polígonos)</h1>
       <div class="sublinea"></div>
     </div>
-
     <div class="contenido">
 
+  <p>Un vector es un <strong>punto</strong> (pozo, muestra), una <strong>línea</strong> (falla, río, camino) o un <strong>polígono</strong> (unidad geológica, acuífero). Cada elemento tiene una fila en su tabla de atributos. Datos: vectores de planimetría y altimetría de la carta <strong>F14D81</strong> y el límite del área de estudio <strong>aol</strong> (carpeta <strong>1map</strong>), e imagen <strong>3img/suelos.tiff</strong>.</p>
 
-  <p>Los datos geoespaciales son la base de cualquier proyecto SIG. Representan la información geográfica de nuestro entorno.</p>
-
-  <p>Existen tres tipos principales:</p>
-
-  <ul>
-    <li><strong>Datos vectoriales</strong></li>
-    <li><strong>Tablas asociadas</strong></li>
-    <li><strong>Datos raster (imágenes)</strong></li>
-  </ul>
-
-  <div class="nota">
-    Todo proyecto SIG se construye a partir de estos tres tipos de datos.
-  </div>
-
-  <h2>Datos vectoriales (puntos, líneas y polígonos)</h2>
-
-  <p>Los datos vectoriales representan entidades geográficas mediante:</p>
-
-  <ul>
-    <li><strong>Puntos</strong></li>
-    <li><strong>Líneas</strong></li>
-    <li><strong>Polígonos</strong></li>
-  </ul>
-
-  <p>Cada elemento puede tener atributos que describen sus características (nombre, tipo, valor, etc.).</p>
-
-  <div class="ejemplo">
-    Ejemplo: un pozo (punto), una carretera (línea), un área geológica (polígono).
-  </div>
-
-  <h2>Práctica del curso</h2>
-
-  <p>En este curso trabajarás con datos reales organizados en la carpeta del proyecto:</p>
-
-  <ul>
-    <li>Capas vectoriales en <strong>1map</strong></li>
-    <li>Imagen base en <strong>3img (suelos.tiff)</strong></li>
-  </ul>
-
-  <p>Durante la práctica realizarás lo siguiente:</p>
-
+  <h2>1. Cargar capas y guardar el proyecto</h2>
   <ol>
-    <li>Cargar capas del proyecto.</li>
-    <li>Guardar el proyecto SIG.</li>
-    <li>Crear polígonos a partir de una imagen base.</li>
-    <li>Agregar un campo llamado <strong>Uso</strong>.</li>
-    <li>Incorporar capas de líneas y puntos.</li>
-    <li>Recortar capas utilizando límites geográficos.</li>
+    <li>Arrastra <strong>aol</strong> y las capas de planimetría y altimetría de <strong>F14D81</strong> desde <strong>1map</strong> desde el panel <em>Navegador</em> al mapa. También: <em>Capa ▸ Añadir capa ▸ Añadir capa vectorial</em> (Ctrl+Shift+V).</li>
+    <li>Arrastra <strong>3img/suelos.tiff</strong> al mapa.</li>
+    <li><em>Proyecto ▸ Guardar como</em>. Guárdalo en la carpeta <strong>Pachuca</strong>, arriba de 1map (formato <code>.qgz</code>).</li>
+  </ol>
+  <div class="nota">Guarda el proyecto con Ctrl+S cada vez que termines un paso.</div>
+
+  <h2>2. Dibujar polígonos sobre la imagen</h2>
+  <ol>
+    <li><em>Capa ▸ Crear capa ▸ Nueva capa de archivo shape</em>.</li>
+    <li>Nombre: guárdala en <strong>1map</strong> (sin espacios ni acentos). Tipo de geometría: <strong>Polígono</strong>. SRC: el mismo del proyecto.</li>
+    <li>En <em>Nuevo campo</em> agrega <strong>Uso</strong>, tipo <em>Texto</em>, longitud 50. Clic en <em>Añadir a la lista de campos</em> y luego <em>Aceptar</em>.</li>
+    <li>Selecciona la capa nueva y activa el lápiz <em>Conmutar edición</em>.</li>
+    <li>Clic en <em>Añadir polígono</em> (Ctrl+.). Da clic en cada vértice siguiendo el contorno de la imagen. Clic derecho para cerrar.</li>
+    <li>Escribe el valor de <strong>Uso</strong> en la ventana que aparece y da <em>Aceptar</em>.</li>
+    <li>Al terminar, apaga el lápiz y responde <em>Guardar</em>.</li>
+  </ol>
+  <div class="nota">Si ya tienes la capa y te falta el campo: abre la tabla de atributos, activa la edición y usa <em>Nuevo campo</em> (Ctrl+W).</div>
+
+  <h2>3. Agregar líneas y puntos</h2>
+  <ol>
+    <li>Repite el paso 2 con tipo <strong>Línea</strong> o <strong>Punto</strong>.</li>
+    <li>Para líneas: <em>Añadir línea</em>, clic en cada vértice, clic derecho para terminar.</li>
   </ol>
 
-  <div class="nota">
-    Esta práctica integra los conceptos básicos del trabajo con datos vectoriales.
+  <h2>4. Recortar capas con un límite</h2>
+  <ol>
+    <li><em>Vectorial ▸ Herramientas de geoproceso ▸ Cortar</em>.</li>
+    <li><em>Capa de entrada</em>: la capa a recortar. <em>Capa de superposición</em>: <strong>aol</strong>.</li>
+    <li>En <em>Cortado</em> da clic en <strong>…</strong> ▸ <em>Guardar a archivo</em> y guarda en <strong>1map</strong>. Si no, la capa queda temporal y se pierde al cerrar.</li>
+    <li><em>Ejecutar</em>.</li>
+  </ol>
+
+  <div class="atoras">
+    <h2>Si te atoras</h2>
+    <ul>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/introduction/general_tools.html#layers-panel" target="_blank">Panel de capas</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/training_manual/basic_map/preparation.html#lesson-adding-your-first-layers" target="_blank">Añadir capas</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/managing_data_source/create_layers.html#creating-a-new-shapefile-layer" target="_blank">Crear una capa shapefile</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/working_with_vector/editing_geometry_attributes.html#adding-features" target="_blank">Dibujar (digitalizar) elementos</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/working_with_vector/editing_geometry_attributes.html#saving-edited-layers" target="_blank">Guardar la edición</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/working_with_vector/attribute_table.html#using-the-field-calculator" target="_blank">Calculadora de campos</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/processing_algs/qgis/vectoroverlay.html#clip" target="_blank">Cortar (Clip)</a></li>
+    </ul>
   </div>
 
-  <h2>Recursos y ejercicios</h2>
-
-  <p>Puedes consultar los siguientes recursos del manual oficial de QGIS:</p>
-
-  <ul>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/introduction/general_tools.html#layers-panel" target="_blank">Panel de capas</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/training_manual/basic_map/preparation.html#lesson-adding-your-first-layers" target="_blank">Añadir capas</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/working_with_vector/editing_geometry_attributes.html#creating-a-new-shapefile-layer" target="_blank">Crear capa shapefile</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/working_with_vector/editing_geometry_attributes.html#saving-edited-layers" target="_blank">Edición de capas</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/working_with_vector/attribute_table.html#using-the-field-calculator" target="_blank">Calculadora de campos</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/processing_algs/qgis/vectoroverlay.html#clip" target="_blank">Recortar capas</a></li>
-  </ul>
-
-</div>
-
-
-
-
+    </div>
   </section>
-
 </body>
 </html>
-

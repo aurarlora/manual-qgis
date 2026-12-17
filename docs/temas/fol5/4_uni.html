@@ -3,55 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Título del tema</title>
-
+  <title>Consultas espaciales y por atributos · Unidad 5</title>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Georgia&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="../tema.css">
-
 </head>
 <body>
-
   <section class="pagina">
     <div class="encabezado">
       <div class="etiqueta">Unidad 5</div>
       <h1>Consultas espaciales y por atributos</h1>
       <div class="sublinea"></div>
     </div>
-
     <div class="contenido">
 
+  <p>Una consulta selecciona elementos por su <strong>valor</strong> (datos con echado mayor a 45°) o por su <strong>ubicación</strong> (datos dentro del área de estudio). Lo seleccionado se puede guardar como capa nueva.</p>
 
-  <p>Una vez cargadas las capas vectoriales, es posible realizar consultas para seleccionar elementos según sus atributos o su ubicación.</p>
+  <h2>1. Selección manual</h2>
+  <ol>
+    <li>Selecciona la capa en el panel de capas.</li>
+    <li>Clic en <em>Seleccionar objetos espaciales</em> y da clic o arrastra un rectángulo en el mapa. Los elementos se ponen amarillos.</li>
+    <li>Para quitar la selección: <em>Deseleccionar objetos espaciales de todas las capas</em>.</li>
+  </ol>
 
-  <div class="nota">
-    Las consultas permiten analizar la información y extraer datos específicos del mapa.
+  <h2>2. Selección por atributos</h2>
+  <ol>
+    <li>Clic en <em>Seleccionar objetos espaciales usando una expresión</em> (Ctrl+F3).</li>
+    <li>Escribe la condición. Ejemplo: en la capa <strong>estructural</strong>, <code>"echado" &gt; 45</code>.</li>
+    <li>Clic en <em>Seleccionar objetos espaciales</em>.</li>
+  </ol>
+  <div class="nota">Los nombres de campo van entre comillas dobles y el texto entre comillas simples: <code>"Uso" = 'agricola'</code>.</div>
+
+  <h2>3. Selección desde la tabla de atributos</h2>
+  <ol>
+    <li>Abre la tabla de atributos.</li>
+    <li>Abajo a la izquierda cambia <em>Mostrar todos los objetos</em> por <em>Filtro avanzado (expresión)</em> o usa el <em>formulario</em> para filtrar por campo.</li>
+    <li>Selecciona las filas que quieras; se marcan también en el mapa.</li>
+  </ol>
+
+  <h2>4. Selección por ubicación</h2>
+  <ol>
+    <li><em>Vectorial ▸ Herramientas de investigación ▸ Seleccionar por localización</em>.</li>
+    <li><em>Seleccionar objetos espaciales de</em>: <strong>estructural</strong>. Condición: <strong>están dentro</strong>. <em>Comparando con</em>: <strong>aol</strong>.</li>
+    <li><em>Ejecutar</em>.</li>
+  </ol>
+
+  <h2>5. Guardar la selección como capa</h2>
+  <ol>
+    <li>Clic derecho en la capa ▸ <em>Exportar ▸ Guardar objetos seleccionados como</em>.</li>
+    <li>Guarda en <strong>1map</strong>.</li>
+  </ol>
+
+  <div class="atoras">
+    <h2>Si te atoras</h2>
+    <ul>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/introduction/general_tools.html#selecting-manually-on-the-map-canvas" target="_blank">Selección manual en el mapa</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/introduction/general_tools.html#automatic-selection" target="_blank">Selección automática y por expresión</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/introduction/general_tools.html#select-features-by-value" target="_blank">Selección por valor</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/working_with_vector/attribute_table.html#filtering-and-selecting-features-using-forms" target="_blank">Filtrar desde la tabla de atributos</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/processing_algs/qgis/vectorselection.html#select-by-location" target="_blank">Seleccionar por localización</a></li>
+    </ul>
   </div>
 
-  <p>Estas herramientas también permiten generar nuevas capas a partir de la información seleccionada.</p>
-
-  <h2>Herramientas de consulta</h2>
-
-  <ul>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/introduction/general_tools.html#selecting-manually-on-the-map-canvas" target="_blank">Selección manual en el mapa</a></li>
-    
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/introduction/general_tools.html#automatic-selection" target="_blank">Selección automática</a></li>
-    
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/introduction/general_tools.html#select-features-by-value" target="_blank">Selección por atributos</a></li>
-    
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/working_with_vector/attribute_table.html#filtering-and-selecting-features-using-forms" target="_blank">Selección desde la tabla de atributos</a></li>
-  </ul>
-
-  <div class="ejemplo">
-    Ejemplo: seleccionar todos los pozos con profundidad mayor a 100 m.
-  </div>
-
-  <p>Para realizar consultas desde la tabla, abre la tabla de atributos y utiliza el botón de filtrado.</p>
-
-</div>
-
+    </div>
   </section>
-
 </body>
-
 </html>

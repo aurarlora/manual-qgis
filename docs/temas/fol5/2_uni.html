@@ -3,71 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Título del tema</title>
-
+  <title>Datos tabulares · Unidad 5</title>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Georgia&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="../tema.css">
-
 </head>
 <body>
-
   <section class="pagina">
     <div class="encabezado">
       <div class="etiqueta">Unidad 5</div>
       <h1>Datos tabulares</h1>
       <div class="sublinea"></div>
     </div>
+    <div class="contenido">
 
-   <div class="contenido">
+  <p>Una tabla (<code>.csv</code>, <code>.xls</code>, <code>.txt</code>, <code>.dbf</code>) se vuelve mapa si tiene columnas de coordenadas. Datos: tabla <strong>estructural</strong> en la carpeta <strong>2tab</strong>, con las coordenadas y los datos de rumbo y echado tomados en campo.</p>
 
-  <p>Las tablas contienen información alfanumérica asociada a datos geográficos. Son fundamentales en un SIG porque permiten describir las entidades del mapa.</p>
-
-  <p>Estas tablas pueden provenir de distintos formatos, como:</p>
-
-  <ul>
-    <li><code>.xls</code></li>
-    <li><code>.csv</code></li>
-    <li><code>.dbf</code></li>
-  </ul>
-
-  <div class="nota">
-    Una tabla puede convertirse en un mapa si contiene coordenadas.
-  </div>
-
-  <h2>Práctica del curso</h2>
-
-  <p>En este ejercicio trabajarás con una tabla de pozos proporcionada por CONAGUA.</p>
-
-  <p>Realizarás las siguientes actividades:</p>
-
+  <h2>1. Importar la tabla como puntos</h2>
   <ol>
-    <li>Importar la tabla al proyecto.</li>
-    <li>Convertir los registros en puntos geográficos.</li>
-    <li>Calcular las coordenadas X y Y en UTM.</li>
+    <li>Si la tabla está en Excel: <em>Archivo ▸ Guardar como ▸ CSV UTF-8</em>. Usa columnas sin espacios ni acentos, por ejemplo <code>X</code>, <code>Y</code>, <code>rumbo</code>, <code>echado</code>.</li>
+    <li><em>Capa ▸ Añadir capa ▸ Añadir capa de texto delimitado</em>.</li>
+    <li>En <em>Nombre de archivo</em> elige <strong>2tab/estructural.csv</strong>.</li>
+    <li>En <em>Definición de geometría</em> marca <strong>Coordenadas del punto</strong>. Campo X = longitud o Este; Campo Y = latitud o Norte.</li>
+    <li>En <em>SRC de la geometría</em> elige el SRC en que vienen las coordenadas: <strong>EPSG:4326</strong> si son grados, o el UTM correspondiente si son metros.</li>
+    <li>Revisa la vista previa de abajo y da <em>Añadir</em>.</li>
+  </ol>
+  <div class="nota">Si los puntos caen en el mar o en África, X y Y están invertidos o el SRC no es el correcto. Rumbo y echado deben ser columnas de <strong>número</strong>, no texto: en la unidad 6 se usan para girar el símbolo.</div>
+
+  <h2>2. Guardar los puntos como capa</h2>
+  <ol>
+    <li>Clic derecho en la capa ▸ <em>Exportar ▸ Guardar objetos como</em>.</li>
+    <li>Formato: <strong>ESRI Shapefile</strong>. Guárdala como <strong>1map/estructural.shp</strong>.</li>
+    <li>En <em>SRC</em> elige el UTM del proyecto (Pachuca está en la <strong>zona 14 N</strong>).</li>
   </ol>
 
-  <div class="ejemplo">
-    Una tabla con coordenadas puede transformarse en una capa de puntos dentro de QGIS.
+  <h2>3. Calcular X y Y en UTM</h2>
+  <ol>
+    <li>Abre la tabla de atributos de la capa nueva y da clic en <em>Calculadora de campos</em> (Ctrl+I).</li>
+    <li>Marca <em>Crear un campo nuevo</em>. Nombre: <strong>X_UTM</strong>, tipo <em>Número decimal</em>.</li>
+    <li>En la expresión escribe <code>$x</code> y da <em>Aceptar</em>.</li>
+    <li>Repite con <strong>Y_UTM</strong> y <code>$y</code>.</li>
+    <li>Apaga la edición y guarda.</li>
+  </ol>
+  <div class="nota"><code>$x</code> y <code>$y</code> dan las coordenadas en el SRC de la capa. Por eso primero se guarda la capa en UTM.</div>
+
+  <div class="atoras">
+    <h2>Si te atoras</h2>
+    <ul>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/managing_data_source/opening_data.html#importing-a-delimited-text-file" target="_blank">Importar archivos CSV o TXT</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/working_with_vector/attribute_table.html" target="_blank">Tabla de atributos</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/working_with_vector/attribute_table.html#using-the-field-calculator" target="_blank">Calculadora de campos</a></li>
+      <li><a href="https://docs.qgis.org/3.44/es/docs/user_manual/working_with_vector/attribute_table.html#creating-a-virtual-field" target="_blank">Campos virtuales</a></li>
+    </ul>
   </div>
 
-  <h2>Recursos y herramientas</h2>
-
-  <p>Puedes consultar los siguientes recursos del manual oficial de QGIS:</p>
-
-  <ul>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/working_with_vector/attribute_table.html" target="_blank">Tabla de atributos</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/managing_data_source/opening_data.html#importing-a-delimited-text-file" target="_blank">Importar archivos CSV o TXT</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/working_with_vector/attribute_table.html#using-the-quick-field-calculation-bar" target="_blank">Calculadora de campos</a></li>
-    <li><a href="https://docs.qgis.org/3.40/es/docs/user_manual/working_with_vector/attribute_table.html#creating-a-virtual-field" target="_blank">Campos virtuales</a></li>
-  </ul>
-
-</div>
-
-
-
+    </div>
   </section>
-
 </body>
-
 </html>
